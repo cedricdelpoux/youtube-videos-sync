@@ -1,0 +1,33 @@
+{
+  "name": "gatsby-remark-youtube-example",
+  "private": true,
+  "scripts": {
+    "dev": "NODE_OPTIONS=--no-deprecation gatsby develop -p 8113",
+    "start": "NODE_OPTIONS=--no-deprecation gatsby develop -p 8113",
+    "build": "NODE_OPTIONS=--no-deprecation gatsby build",
+    "serve": "NODE_OPTIONS=--no-deprecation gatsby serve -p 8113",
+    "clean": "gatsby clean"
+  },
+  "dependencies": {
+    "gatsby": "^5.13.5",
+    "gatsby-source-filesystem": "^5.13.1",
+    "gatsby-transformer-remark": "^6.13.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "resolutions": {
+    "sanitize-html": "2.16.0"
+  },
+  "allowScripts": {
+    "sharp": true,
+    "lmdb": false,
+    "@parcel/watcher": false,
+    "core-js": false,
+    "core-js-pure": false,
+    "es5-ext": false,
+    "gatsby": false,
+    "gatsby-cli": false,
+    "msgpackr-extract": false,
+    "fsevents": false
+  }
+}

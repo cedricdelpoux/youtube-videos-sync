@@ -1,5 +1,3 @@
-require("dotenv").config()
-
 module.exports = {
   plugins: [
     {
@@ -14,13 +12,9 @@ module.exports = {
       options: {
         plugins: [
           {
-            //resolve: "gatsby-remark-strava"
-            resolve: require.resolve(`..`),
+            resolve: require.resolve(`../..`),
             options: {
               debug: true,
-              stravaClientId: process.env.STRAVA_CLIENT_ID,
-              stravaClientSecret: process.env.STRAVA_CLIENT_SECRET,
-              stravaToken: process.env.STRAVA_TOKEN,
             },
           },
         ],
