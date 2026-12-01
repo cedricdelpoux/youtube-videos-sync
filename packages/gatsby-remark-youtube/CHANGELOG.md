@@ -1,3 +1,9 @@
+## 2.0.0
+
+### Major Changes
+
+- 9dcaf75: Require Node.js 22.12 or later, and declare Gatsby as a peer dependency. The plugin embeds the same links as before.
+
 # 1.4.0
 
 -   Added: **Gatsby v5** compatibility
