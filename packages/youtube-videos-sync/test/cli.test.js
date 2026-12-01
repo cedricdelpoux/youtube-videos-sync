@@ -61,6 +61,6 @@ test("prints the usage", async () => {
 
   expect(syncYoutube).not.toHaveBeenCalled()
   expect(logger.info).toHaveBeenCalledWith(
-    expect.stringContaining("Usage: youtube-sync")
+    expect.stringContaining("Usage: youtube-videos-sync")
   )
 })

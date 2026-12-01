@@ -6,7 +6,7 @@
     "dev": "next dev -p 8115",
     "build": "next build",
     "start": "next start -p 8115",
-    "token": "youtube-sync-token"
+    "token": "youtube-videos-sync-token"
   },
   "dependencies": {
     "next": "^16.4.6",

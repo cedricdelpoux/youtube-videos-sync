@@ -9,7 +9,7 @@ const ENV_NAME = "NEXT_YOUTUBE_OPTIONS"
  */
 
 /**
- * @typedef {Omit<import("youtube-sync").Options, "storeDir"> & PathOptions} Options
+ * @typedef {Omit<import("youtube-videos-sync").Options, "storeDir"> & PathOptions} Options
  */
 
 export const DEFAULT_PATHS = {

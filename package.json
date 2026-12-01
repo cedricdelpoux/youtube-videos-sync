@@ -1,5 +1,5 @@
 {
-  "name": "youtube-sync-monorepo",
+  "name": "youtube-videos-sync-monorepo",
   "private": true,
   "type": "module",
   "workspaces": [

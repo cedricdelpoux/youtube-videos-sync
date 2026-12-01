@@ -1,15 +1,15 @@
 {
-  "name": "youtube-sync",
+  "name": "youtube-videos-sync",
   "version": "1.0.0",
   "description": "Keep a local copy of your YouTube playlists, videos and covers up to date",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/cedricdelpoux/youtube-sync.git",
-    "directory": "packages/youtube-sync"
+    "url": "git+https://github.com/cedricdelpoux/youtube-videos-sync.git",
+    "directory": "packages/youtube-videos-sync"
   },
-  "homepage": "https://github.com/cedricdelpoux/youtube-sync/tree/main/packages/youtube-sync#readme",
+  "homepage": "https://github.com/cedricdelpoux/youtube-videos-sync/tree/main/packages/youtube-videos-sync#readme",
   "bugs": {
-    "url": "https://github.com/cedricdelpoux/youtube-sync/issues"
+    "url": "https://github.com/cedricdelpoux/youtube-videos-sync/issues"
   },
   "funding": [
     {
@@ -59,8 +59,8 @@
     "types"
   ],
   "bin": {
-    "youtube-sync": "bin/sync.js",
-    "youtube-sync-token": "bin/generate-token.js"
+    "youtube-videos-sync": "bin/sync.js",
+    "youtube-videos-sync-token": "bin/generate-token.js"
   },
   "engines": {
     "node": ">=22.12"

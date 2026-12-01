@@ -4,12 +4,12 @@
   "description": "Astro content loader to use YouTube as a data source",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/cedricdelpoux/youtube-sync.git",
+    "url": "git+https://github.com/cedricdelpoux/youtube-videos-sync.git",
     "directory": "packages/astro-loader-youtube"
   },
-  "homepage": "https://github.com/cedricdelpoux/youtube-sync/tree/main/packages/astro-loader-youtube#readme",
+  "homepage": "https://github.com/cedricdelpoux/youtube-videos-sync/tree/main/packages/astro-loader-youtube#readme",
   "bugs": {
-    "url": "https://github.com/cedricdelpoux/youtube-sync/issues"
+    "url": "https://github.com/cedricdelpoux/youtube-videos-sync/issues"
   },
   "funding": [
     {
@@ -60,7 +60,7 @@
     "astro": "^5.0.0 || ^6.0.0 || ^7.0.0"
   },
   "dependencies": {
-    "youtube-sync": "^1.0.0"
+    "youtube-videos-sync": "^1.0.0"
   },
   "devDependencies": {
     "astro": "^7.4.13"

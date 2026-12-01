@@ -16,7 +16,7 @@ exports.sourceNodes = async (
   const options = {...DEFAULT_OPTIONS, ...pluginOptions}
 
   try {
-    const {syncYoutube} = await import("youtube-sync")
+    const {syncYoutube} = await import("youtube-videos-sync")
     const {directory} = store.getState().program
     const {playlists} = await syncYoutube({
       playlistId: options.playlistId || undefined,

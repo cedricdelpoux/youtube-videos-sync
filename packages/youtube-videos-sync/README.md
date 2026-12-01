@@ -1,8 +1,8 @@
 <div align="center">
-  <h1>youtube-sync</h1>
+  <h1>youtube-videos-sync</h1>
   <br/>
   <p>
-    <img src="./logo.svg" alt="youtube-sync" height="100px">
+    <img src="./logo.svg" alt="youtube-videos-sync" height="100px">
   </p>
   <br/>
 
@@ -18,7 +18,7 @@
 
 ---
 
-`youtube-sync` keeps a local copy of your [YouTube](https://www.youtube.com/) playlists, their videos and their covers up to date.
+`youtube-videos-sync` keeps a local copy of your [YouTube](https://www.youtube.com/) playlists, their videos and their covers up to date.
 
 It powers [gatsby-source-youtube](https://github.com/cedricdelpoux/gatsby-source-youtube/tree/main/packages/gatsby-source-youtube), [astro-loader-youtube](https://github.com/cedricdelpoux/astro-loader-youtube/tree/main/packages/astro-loader-youtube) and [next-youtube](https://github.com/cedricdelpoux/next-youtube/tree/main/packages/next-youtube), and it works without a framework too, for any static site generator or script.
 
@@ -35,7 +35,7 @@ It powers [gatsby-source-youtube](https://github.com/cedricdelpoux/gatsby-source
 It requires Node.js 22.12 or later. Download the package from the npm registry:
 
 ```shell
-npm install youtube-sync
+npm install youtube-videos-sync
 ```
 
 ## Token generation
@@ -55,7 +55,7 @@ YOUTUBE_TOKEN={"access_token":"ya...J0","refresh_token":"1..mE","scope":"https:/
 Run the following command at the root of your project to generate them:
 
 ```shell
-npx youtube-sync-token
+npx youtube-videos-sync-token
 ```
 
 The command walks you through the setup in the terminal:
@@ -71,7 +71,7 @@ The variables are written to your `.env` file, which you should add to your `.gi
 ### Node API
 
 ```js
-import {syncYoutube} from "youtube-sync"
+import {syncYoutube} from "youtube-videos-sync"
 
 const {playlists, videosCount} = await syncYoutube({
   // Optional: the playlists to sync, the ones of your account by default
@@ -88,7 +88,7 @@ The Google variables are read from the environment and from the `.env` file of t
 `readYoutube()` reads what the last sync stored, without any request:
 
 ```js
-import {readYoutube} from "youtube-sync/store"
+import {readYoutube} from "youtube-videos-sync/store"
 
 const playlists = await readYoutube({storeDir: ".youtube"})
 ```
@@ -98,7 +98,7 @@ Each playlist is returned as YouTube describes it, with its `videos`. Each video
 ### Command line
 
 ```shell
-npx youtube-sync --playlist-id PLxxxxxxxx --debug
+npx youtube-videos-sync --playlist-id PLxxxxxxxx --debug
 ```
 
 | Option                | Description                                             |
@@ -163,16 +163,16 @@ The YouTube Data API gives 10,000 units a day by default, and a request to list 
   <a href="https://paypal.me/cedricdelpoux"><img src="https://img.shields.io/badge/PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white" alt="PayPal"></a>
 </p>
 
-[badge-npm]: https://img.shields.io/npm/v/youtube-sync.svg?style=flat-square
-[badge-downloads]: https://img.shields.io/npm/dt/youtube-sync.svg?style=flat-square
-[badge-build]: https://img.shields.io/github/actions/workflow/status/cedricdelpoux/youtube-sync/ci.yml?branch=main&style=flat-square
-[badge-coverage]: https://img.shields.io/codecov/c/github/cedricdelpoux/youtube-sync/main.svg?flag=youtube-sync&style=flat-square
+[badge-npm]: https://img.shields.io/npm/v/youtube-videos-sync.svg?style=flat-square
+[badge-downloads]: https://img.shields.io/npm/dt/youtube-videos-sync.svg?style=flat-square
+[badge-build]: https://img.shields.io/github/actions/workflow/status/cedricdelpoux/youtube-videos-sync/ci.yml?branch=main&style=flat-square
+[badge-coverage]: https://img.shields.io/codecov/c/github/cedricdelpoux/youtube-videos-sync/main.svg?flag=youtube-videos-sync&style=flat-square
 [badge-prs]: https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square
 [badge-licence]: https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square
 [badge-sponsor]: https://img.shields.io/badge/sponsor-%E2%99%A5-ea4aaa.svg?style=flat-square
-[npm]: https://www.npmjs.com/package/youtube-sync
-[actions]: https://github.com/cedricdelpoux/youtube-sync/actions/workflows/ci.yml
-[codecov]: https://app.codecov.io/gh/cedricdelpoux/youtube-sync/tree/main/packages/youtube-sync
-[contributing]: https://github.com/cedricdelpoux/youtube-sync/blob/main/CONTRIBUTING.md
-[licence]: https://github.com/cedricdelpoux/youtube-sync/blob/main/LICENCE.md
+[npm]: https://www.npmjs.com/package/youtube-videos-sync
+[actions]: https://github.com/cedricdelpoux/youtube-videos-sync/actions/workflows/ci.yml
+[codecov]: https://app.codecov.io/gh/cedricdelpoux/youtube-videos-sync/tree/main/packages/youtube-videos-sync
+[contributing]: https://github.com/cedricdelpoux/youtube-videos-sync/blob/main/CONTRIBUTING.md
+[licence]: https://github.com/cedricdelpoux/youtube-videos-sync/blob/main/LICENCE.md
 [sponsor]: #support-this-project

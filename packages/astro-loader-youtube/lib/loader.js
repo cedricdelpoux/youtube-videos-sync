@@ -1,7 +1,7 @@
 import {basename, dirname, join, relative, resolve} from "node:path"
 import {fileURLToPath} from "node:url"
 
-import {syncYoutube} from "youtube-sync"
+import {syncYoutube} from "youtube-videos-sync"
 
 import {createYoutubeSchema} from "./schema.js"
 
@@ -44,7 +44,7 @@ const toData = ({video: {id, snippet, statistics}, playlistIds}) => ({
  * Sync the playlists of a channel or an account and store one entry per video,
  * its id being the id of the video.
  *
- * @param {Omit<import("youtube-sync").Options, "storeDir" | "logger"> & {storeDir?: string}} [options] The options of `youtube-sync`
+ * @param {Omit<import("youtube-videos-sync").Options, "storeDir" | "logger"> & {storeDir?: string}} [options] The options of `youtube-videos-sync`
  * @returns {import("astro/loaders").Loader}
  */
 export function youtubeLoader(options = {}) {

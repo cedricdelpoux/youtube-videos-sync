@@ -1,10 +1,10 @@
 import {beforeEach, expect, test, vi} from "vitest"
 
-import {readYoutube} from "youtube-sync/store"
+import {readYoutube} from "youtube-videos-sync/store"
 
 import {getPlaylists, getVideo, getVideos} from "../lib/videos.js"
 
-vi.mock("youtube-sync/store", () => ({readYoutube: vi.fn()}))
+vi.mock("youtube-videos-sync/store", () => ({readYoutube: vi.fn()}))
 
 beforeEach(() => {
   vi.clearAllMocks()

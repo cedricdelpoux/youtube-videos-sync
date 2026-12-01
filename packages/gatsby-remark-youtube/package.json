@@ -4,12 +4,12 @@
   "description": "Gatsby remark plugin to embed YouTube videos with links",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/cedricdelpoux/youtube-sync.git",
+    "url": "git+https://github.com/cedricdelpoux/youtube-videos-sync.git",
     "directory": "packages/gatsby-remark-youtube"
   },
-  "homepage": "https://github.com/cedricdelpoux/youtube-sync/tree/main/packages/gatsby-remark-youtube#readme",
+  "homepage": "https://github.com/cedricdelpoux/youtube-videos-sync/tree/main/packages/gatsby-remark-youtube#readme",
   "bugs": {
-    "url": "https://github.com/cedricdelpoux/youtube-sync/issues"
+    "url": "https://github.com/cedricdelpoux/youtube-videos-sync/issues"
   },
   "funding": [
     {

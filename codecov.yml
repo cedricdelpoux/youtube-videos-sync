@@ -26,6 +26,6 @@ flag_management:
     - name: next-youtube
       paths:
         - packages/next-youtube/
-    - name: youtube-sync
+    - name: youtube-videos-sync
       paths:
-        - packages/youtube-sync/
+        - packages/youtube-videos-sync/

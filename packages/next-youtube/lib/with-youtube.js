@@ -1,7 +1,7 @@
 import {cp, mkdir, rm} from "node:fs/promises"
 import {basename, join} from "node:path"
 
-import {syncYoutube} from "youtube-sync"
+import {syncYoutube} from "youtube-videos-sync"
 
 import {DEFAULT_PATHS, getPublicPath, setPaths} from "./options.js"
 

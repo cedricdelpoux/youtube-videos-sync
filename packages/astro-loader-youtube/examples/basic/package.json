@@ -6,13 +6,13 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "token": "youtube-sync-token"
+    "token": "youtube-videos-sync-token"
   },
   "dependencies": {
     "astro": "^7.4.13",
     "astro-loader-youtube": "file:../.."
   },
   "overrides": {
-    "youtube-sync": "file:../../../youtube-sync"
+    "youtube-videos-sync": "file:../../../youtube-videos-sync"
   }
 }

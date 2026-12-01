@@ -2,7 +2,7 @@ import {parseArgs} from "node:util"
 
 import {syncYoutube} from "./sync.js"
 
-const USAGE = `Usage: youtube-sync [options]
+const USAGE = `Usage: youtube-videos-sync [options]
 
 Sync YouTube playlists, their videos and their covers to a local directory.
 Without --playlist-id and --channel-id, the playlists of the account that

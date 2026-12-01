@@ -68,6 +68,6 @@ jobs:
         if: matrix.node-version == 24
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
-          files: packages/youtube-sync/coverage/lcov.info
-          flags: youtube-sync
+          files: packages/youtube-videos-sync/coverage/lcov.info
+          flags: youtube-videos-sync
           fail_ci_if_error: false

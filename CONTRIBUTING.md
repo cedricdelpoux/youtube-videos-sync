@@ -1,6 +1,6 @@
 # Contributing
 
-Pull requests are welcome. For bugs and feature requests, please [create an issue](https://github.com/cedricdelpoux/youtube-sync/issues).
+Pull requests are welcome. For bugs and feature requests, please [create an issue](https://github.com/cedricdelpoux/youtube-videos-sync/issues).
 
 The repository uses npm workspaces and Node.js 22.12 or later:
 
@@ -33,4 +33,4 @@ Gatsby has no strict port option, so it offers another port when the pinned one 
 
 Commit messages follow [Conventional Commits](https://www.conventionalcommits.org): `type: subject`, for example `fix:`, `feat:`, `chore:` or `docs:`. The subject starts with a verb in the imperative mood, such as `fix: refresh the token before it expires`.
 
-When a commit touches a single package, use the package name as the scope, for example `fix(youtube-sync): create the folder of the covers`. A commit that spans several packages or only root files has no scope.
+When a commit touches a single package, use the package name as the scope, for example `fix(youtube-videos-sync): create the folder of the covers`. A commit that spans several packages or only root files has no scope.

@@ -1,13 +1,13 @@
 import {basename, posix} from "node:path"
 
-import {readYoutube} from "youtube-sync/store"
+import {readYoutube} from "youtube-videos-sync/store"
 
 import {getPublicPath, resolvePaths} from "./options.js"
 
 /**
  * @typedef {import("./options.js").PathOptions} PathOptions
- * @typedef {Omit<import("youtube-sync").SyncedVideo, "cover" | "snippet" | "statistics"> & import("youtube-sync").SyncedVideo["snippet"] & {statistics: {viewCount: number, likeCount: number, commentCount: number, favoriteCount: number}, cover: string | null, playlistIds: string[]}} Video The video as YouTube returns it, its snippet spread, with the URL of its cover and the playlists that hold it
- * @typedef {Omit<import("youtube-sync").SyncedPlaylist, "videos"> & {videos: Video[]}} Playlist
+ * @typedef {Omit<import("youtube-videos-sync").SyncedVideo, "cover" | "snippet" | "statistics"> & import("youtube-videos-sync").SyncedVideo["snippet"] & {statistics: {viewCount: number, likeCount: number, commentCount: number, favoriteCount: number}, cover: string | null, playlistIds: string[]}} Video The video as YouTube returns it, its snippet spread, with the URL of its cover and the playlists that hold it
+ * @typedef {Omit<import("youtube-videos-sync").SyncedPlaylist, "videos"> & {videos: Video[]}} Playlist
  */
 
 const toStatistics = (statistics = {}) => ({

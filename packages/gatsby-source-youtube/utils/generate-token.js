@@ -1,6 +1,6 @@
 #! /usr/bin/env node
 
-import("youtube-sync").then(async ({generateToken}) => {
+import("youtube-videos-sync").then(async ({generateToken}) => {
   await generateToken()
 
   console.log("")

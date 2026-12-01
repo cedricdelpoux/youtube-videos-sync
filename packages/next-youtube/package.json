@@ -4,12 +4,12 @@
   "description": "Next.js integration to use YouTube as a data source",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/cedricdelpoux/youtube-sync.git",
+    "url": "git+https://github.com/cedricdelpoux/youtube-videos-sync.git",
     "directory": "packages/next-youtube"
   },
-  "homepage": "https://github.com/cedricdelpoux/youtube-sync/tree/main/packages/next-youtube#readme",
+  "homepage": "https://github.com/cedricdelpoux/youtube-videos-sync/tree/main/packages/next-youtube#readme",
   "bugs": {
-    "url": "https://github.com/cedricdelpoux/youtube-sync/issues"
+    "url": "https://github.com/cedricdelpoux/youtube-videos-sync/issues"
   },
   "funding": [
     {
@@ -68,7 +68,7 @@
     "next": ">=14.0.0"
   },
   "dependencies": {
-    "youtube-sync": "^1.0.0"
+    "youtube-videos-sync": "^1.0.0"
   },
   "scripts": {
     "build": "tsc",

@@ -1,10 +1,10 @@
 import {beforeEach, expect, test, vi} from "vitest"
 
-import {syncYoutube} from "youtube-sync"
+import {syncYoutube} from "youtube-videos-sync"
 
 import {youtubeLoader} from "../index.js"
 
-vi.mock("youtube-sync", () => ({syncYoutube: vi.fn()}))
+vi.mock("youtube-videos-sync", () => ({syncYoutube: vi.fn()}))
 
 const ROOT = "/site/"
 

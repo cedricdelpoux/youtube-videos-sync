@@ -4,7 +4,7 @@ import {join} from "node:path"
 
 import {afterEach, beforeEach, expect, test, vi} from "vitest"
 
-vi.mock("youtube-sync", () => ({syncYoutube: vi.fn()}))
+vi.mock("youtube-videos-sync", () => ({syncYoutube: vi.fn()}))
 
 let directory
 let covers
@@ -17,7 +17,7 @@ const sleep = (milliseconds) =>
 beforeEach(async () => {
   // The config syncs once per process: every test needs a fresh module
   vi.resetModules()
-  ;({syncYoutube} = await import("youtube-sync"))
+  ;({syncYoutube} = await import("youtube-videos-sync"))
   ;({withYoutube} = await import("../index.js"))
   vi.spyOn(console, "log").mockImplementation(() => {})
   delete process.env.NEXT_YOUTUBE_SYNCED

@@ -1,8 +1,8 @@
 <div align="center">
-  <h1>youtube-sync</h1>
+  <h1>youtube-videos-sync</h1>
   <br/>
   <p>
-    <img src="./logo.svg" alt="youtube-sync" height="100px">
+    <img src="./logo.svg" alt="youtube-videos-sync" height="100px">
   </p>
   <br/>
 
@@ -23,10 +23,10 @@ Use YouTube as a content source. This monorepo holds the packages that keep a lo
     <th align="left">Use it for</th>
   </tr>
   <tr>
-    <td align="center" valign="middle"><a href="./packages/youtube-sync"><img align="texttop" src=".github/assets/icons/youtube-sync.svg" width="20" height="20" alt="youtube-sync"></a></td>
-    <td valign="middle"><a href="./packages/youtube-sync"><img align="texttop" src="https://img.shields.io/static/v1?style=flat-square&label=%20&message=youtube-sync&color=000605&logo=github&logoColor=white&labelColor=000605" alt="youtube-sync"></a></td>
-    <td valign="middle"><a href="https://www.npmjs.com/package/youtube-sync"><img align="texttop" src="https://img.shields.io/npm/v/youtube-sync.svg?style=flat-square" alt="npm"></a></td>
-    <td valign="middle"><img align="texttop" src="https://img.shields.io/npm/dt/youtube-sync.svg?style=flat-square&label=Downloads" alt="Downloads"></td>
+    <td align="center" valign="middle"><a href="./packages/youtube-videos-sync"><img align="texttop" src=".github/assets/icons/youtube-videos-sync.svg" width="20" height="20" alt="youtube-videos-sync"></a></td>
+    <td valign="middle"><a href="./packages/youtube-videos-sync"><img align="texttop" src="https://img.shields.io/static/v1?style=flat-square&label=%20&message=youtube-videos-sync&color=000605&logo=github&logoColor=white&labelColor=000605" alt="youtube-videos-sync"></a></td>
+    <td valign="middle"><a href="https://www.npmjs.com/package/youtube-videos-sync"><img align="texttop" src="https://img.shields.io/npm/v/youtube-videos-sync.svg?style=flat-square" alt="npm"></a></td>
+    <td valign="middle"><img align="texttop" src="https://img.shields.io/npm/dt/youtube-videos-sync.svg?style=flat-square&label=Downloads" alt="Downloads"></td>
     <td valign="middle">Local store, covers, playlists</td>
   </tr>
   <tr>
@@ -79,10 +79,10 @@ Use YouTube as a content source. This monorepo holds the packages that keep a lo
   <a href="https://paypal.me/cedricdelpoux"><img src="https://img.shields.io/badge/PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white" alt="PayPal"></a>
 </p>
 
-[badge-build]: https://img.shields.io/github/actions/workflow/status/cedricdelpoux/youtube-sync/ci.yml?branch=main&style=flat-square
-[badge-coverage]: https://img.shields.io/codecov/c/github/cedricdelpoux/youtube-sync/main.svg?style=flat-square
+[badge-build]: https://img.shields.io/github/actions/workflow/status/cedricdelpoux/youtube-videos-sync/ci.yml?branch=main&style=flat-square
+[badge-coverage]: https://img.shields.io/codecov/c/github/cedricdelpoux/youtube-videos-sync/main.svg?style=flat-square
 [badge-licence]: https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square
 [badge-prs]: https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square
 [badge-sponsor]: https://img.shields.io/badge/sponsor-%E2%99%A5-ea4aaa.svg?style=flat-square
-[actions]: https://github.com/cedricdelpoux/youtube-sync/actions/workflows/ci.yml
-[codecov]: https://app.codecov.io/gh/cedricdelpoux/youtube-sync
+[actions]: https://github.com/cedricdelpoux/youtube-videos-sync/actions/workflows/ci.yml
+[codecov]: https://app.codecov.io/gh/cedricdelpoux/youtube-videos-sync

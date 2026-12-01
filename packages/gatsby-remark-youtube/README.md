@@ -84,14 +84,14 @@ The text of the link needs to contain "embed", in any case, and the link needs t
 
 [badge-npm]: https://img.shields.io/npm/v/gatsby-remark-youtube.svg?style=flat-square
 [badge-downloads]: https://img.shields.io/npm/dt/gatsby-remark-youtube.svg?style=flat-square
-[badge-build]: https://img.shields.io/github/actions/workflow/status/cedricdelpoux/youtube-sync/ci.yml?branch=main&style=flat-square
-[badge-coverage]: https://img.shields.io/codecov/c/github/cedricdelpoux/youtube-sync/main.svg?flag=gatsby-remark-youtube&style=flat-square
+[badge-build]: https://img.shields.io/github/actions/workflow/status/cedricdelpoux/youtube-videos-sync/ci.yml?branch=main&style=flat-square
+[badge-coverage]: https://img.shields.io/codecov/c/github/cedricdelpoux/youtube-videos-sync/main.svg?flag=gatsby-remark-youtube&style=flat-square
 [badge-prs]: https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square
 [badge-licence]: https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square
 [badge-sponsor]: https://img.shields.io/badge/sponsor-%E2%99%A5-ea4aaa.svg?style=flat-square
 [npm]: https://www.npmjs.com/package/gatsby-remark-youtube
-[actions]: https://github.com/cedricdelpoux/youtube-sync/actions/workflows/ci.yml
-[codecov]: https://app.codecov.io/gh/cedricdelpoux/youtube-sync/tree/main/packages/gatsby-remark-youtube
-[contributing]: https://github.com/cedricdelpoux/youtube-sync/blob/main/CONTRIBUTING.md
-[licence]: https://github.com/cedricdelpoux/youtube-sync/blob/main/LICENCE.md
+[actions]: https://github.com/cedricdelpoux/youtube-videos-sync/actions/workflows/ci.yml
+[codecov]: https://app.codecov.io/gh/cedricdelpoux/youtube-videos-sync/tree/main/packages/gatsby-remark-youtube
+[contributing]: https://github.com/cedricdelpoux/youtube-videos-sync/blob/main/CONTRIBUTING.md
+[licence]: https://github.com/cedricdelpoux/youtube-videos-sync/blob/main/LICENCE.md
 [sponsor]: #support-this-project

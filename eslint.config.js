@@ -24,7 +24,7 @@ export default [
   },
   {
     files: [
-      "packages/youtube-sync/**/*.js",
+      "packages/youtube-videos-sync/**/*.js",
       "packages/astro-loader-youtube/**/*.js",
       "packages/next-youtube/**/*.js",
     ],

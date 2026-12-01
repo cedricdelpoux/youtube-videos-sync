@@ -4,12 +4,12 @@
   "description": "Gatsby plugin to use YouTube as a data source",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/cedricdelpoux/youtube-sync.git",
+    "url": "git+https://github.com/cedricdelpoux/youtube-videos-sync.git",
     "directory": "packages/gatsby-source-youtube"
   },
-  "homepage": "https://github.com/cedricdelpoux/youtube-sync/tree/main/packages/gatsby-source-youtube#readme",
+  "homepage": "https://github.com/cedricdelpoux/youtube-videos-sync/tree/main/packages/gatsby-source-youtube#readme",
   "bugs": {
-    "url": "https://github.com/cedricdelpoux/youtube-sync/issues"
+    "url": "https://github.com/cedricdelpoux/youtube-videos-sync/issues"
   },
   "funding": [
     {
@@ -50,7 +50,7 @@
   ],
   "dependencies": {
     "gatsby-source-filesystem": "^5.13.1",
-    "youtube-sync": "^1.0.0"
+    "youtube-videos-sync": "^1.0.0"
   },
   "devDependencies": {
     "react": "^18.3.1",
