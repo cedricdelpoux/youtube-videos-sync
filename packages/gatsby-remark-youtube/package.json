@@ -1,12 +1,35 @@
 {
   "name": "gatsby-remark-youtube",
   "version": "1.4.0",
-  "description": "Gatsby remark plugin to embed Youtube videos with links",
-  "repository": "https://github.com/cedricdelpoux/gatsby-remark-youtube",
-  "author": {
-    "name": "Cédric Delpoux",
-    "email": "cedric.delpoux@gmail.com"
+  "description": "Gatsby remark plugin to embed YouTube videos with links",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cedricdelpoux/youtube-sync.git",
+    "directory": "packages/gatsby-remark-youtube"
   },
+  "homepage": "https://github.com/cedricdelpoux/youtube-sync/tree/main/packages/gatsby-remark-youtube#readme",
+  "bugs": {
+    "url": "https://github.com/cedricdelpoux/youtube-sync/issues"
+  },
+  "funding": [
+    {
+      "type": "github",
+      "url": "https://github.com/sponsors/cedricdelpoux"
+    },
+    {
+      "type": "ko-fi",
+      "url": "https://ko-fi.com/cedricdelpoux"
+    },
+    {
+      "type": "thanks.dev",
+      "url": "https://thanks.dev/u/gh/cedricdelpoux"
+    },
+    {
+      "type": "paypal",
+      "url": "https://paypal.me/cedricdelpoux"
+    }
+  ],
+  "author": "Cédric Delpoux <cedric.delpoux@gmail.com>",
   "license": "MIT",
   "keywords": [
     "gatsby",
@@ -18,34 +41,25 @@
     "embed"
   ],
   "main": "index.js",
-  "files": [],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "files": [
+    "index.js"
+  ],
   "dependencies": {
     "unist-util-visit": "^2.0.3"
   },
   "devDependencies": {
-    "eslint": "^8.2.0",
-    "eslint-config-prettier": "^8.3.0",
-    "husky": "^4.2.1",
-    "lint-staged": "^11.2.6",
-    "prettier": "2.4.1",
-    "react": "^18.0.0",
-    "react-dom": "^18.0.0"
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "peerDependencies": {
+    "gatsby": "^3.0.0 || ^4.0.0 || ^5.0.0"
   },
   "scripts": {
-    "lint": "eslint index.js",
-    "prepublishOnly": "yarn lint"
-  },
-  "lint-staged": {
-    "*.js": [
-      "eslint"
-    ],
-    "*.{css,js,md}": [
-      "prettier --write"
-    ]
-  },
-  "husky": {
-    "hooks": {
-      "pre-commit": "lint-staged"
-    }
+    "lint": "eslint .",
+    "test": "vitest run --coverage",
+    "prepublishOnly": "npm run lint && npm test"
   }
 }

@@ -14,17 +14,16 @@ const isYoutubeEmbedLink = (node) => {
       node.children[0].value.toLowerCase().includes("embed")
 
     return isLink && isEmbedLink && isYoutubeUrl
-  } catch (e) {
+  } catch {
     return false
   }
 }
 
 const getEmbedCode = (url) => {
   const urlObject = new URL(url)
-  const videoId = urlObject.searchParams.get("v") // https://www.youtube.com/watch?v=GV3MeVtOBGw
+  const videoId = urlObject.searchParams.get("v")
   const {host} = urlObject
 
-  // Attributes
   const src = host && videoId ? `https://${host}/embed/${videoId}` : url
   const style = "width: 100%;aspect-ratio: 16/9;"
   const allow =
@@ -69,7 +68,7 @@ module.exports = async ({markdownAST, cache, reporter}, pluginOptions) => {
           if (pluginOptions.debug) {
             reporter.success(`remark-youtube: EMBED OK ${node.url}`)
           }
-        } catch (e) {
+        } catch {
           if (pluginOptions.debug) {
             reporter.warn(`remark-youtube: EMBED NOK ${node.url}`)
           }
