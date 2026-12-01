@@ -1,0 +1,31 @@
+coverage:
+  status:
+    project:
+      default:
+        informational: true
+    patch:
+      default:
+        informational: true
+
+comment:
+  layout: "condensed_header, flags"
+
+flag_management:
+  default_rules:
+    carryforward: true
+  individual_flags:
+    - name: astro-loader-youtube
+      paths:
+        - packages/astro-loader-youtube/
+    - name: gatsby-remark-youtube
+      paths:
+        - packages/gatsby-remark-youtube/
+    - name: gatsby-source-youtube
+      paths:
+        - packages/gatsby-source-youtube/
+    - name: next-youtube
+      paths:
+        - packages/next-youtube/
+    - name: youtube-sync
+      paths:
+        - packages/youtube-sync/
