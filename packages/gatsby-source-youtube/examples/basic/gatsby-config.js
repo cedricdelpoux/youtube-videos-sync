@@ -1,8 +1,7 @@
 module.exports = {
   plugins: [
     {
-      //resolve: "gatsby-source-youtube"
-      resolve: require.resolve(`..`),
+      resolve: require.resolve(`../..`),
       options: {
         debug: true,
       },
