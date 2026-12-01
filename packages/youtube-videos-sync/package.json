@@ -1,7 +1,7 @@
 {
   "name": "youtube-videos-sync",
   "version": "1.0.0",
-  "description": "Keep a local copy of your YouTube playlists, videos and covers up to date",
+  "description": "Local cache of your YouTube playlists, videos and covers, CLI",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/cedricdelpoux/youtube-videos-sync.git",

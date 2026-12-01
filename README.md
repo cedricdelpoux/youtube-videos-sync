@@ -27,7 +27,7 @@ Use YouTube as a content source. This monorepo holds the packages that keep a lo
     <td valign="middle"><a href="./packages/youtube-videos-sync"><img align="texttop" src="https://img.shields.io/static/v1?style=flat-square&label=%20&message=youtube-videos-sync&color=000605&logo=github&logoColor=white&labelColor=000605" alt="youtube-videos-sync"></a></td>
     <td valign="middle"><a href="https://www.npmjs.com/package/youtube-videos-sync"><img align="texttop" src="https://img.shields.io/npm/v/youtube-videos-sync.svg?style=flat-square" alt="npm"></a></td>
     <td valign="middle"><img align="texttop" src="https://img.shields.io/npm/dt/youtube-videos-sync.svg?style=flat-square&label=Downloads" alt="Downloads"></td>
-    <td valign="middle">Local store, covers, playlists</td>
+    <td valign="middle">Local cache, covers, playlists</td>
   </tr>
   <tr>
     <td align="center" valign="middle"><a href="./packages/gatsby-source-youtube"><img align="texttop" src=".github/assets/icons/gatsby-source-youtube.svg" width="38" height="20" alt="gatsby-source-youtube"></a></td>
