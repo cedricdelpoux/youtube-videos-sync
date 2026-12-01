@@ -1,170 +1,41 @@
-const {google} = require("googleapis")
-const GoogleOAuth2 = require("google-oauth2-env-vars")
+const path = require("path")
 
-const {handleCover} = require("./handle-cover")
-const {
-  DEFAULT_OPTIONS,
-  PAGE_SIZE_PLAYLISTS,
-  PAGE_SIZE_VIDEOS,
-} = require("./constants")
+const {DEFAULT_OPTIONS} = require("./constants")
+const {createNodes} = require("./create-nodes")
+
+const createLogger = ({reporter, debug}) => ({
+  info: (message) => debug && reporter.info(`source-youtube: ${message}`),
+  warn: (message) => reporter.warn(`source-youtube: ${message}`),
+  error: (message) => reporter.error(`source-youtube: ${message}`),
+})
 
 exports.sourceNodes = async (
-  {
-    actions: {createNode},
-    createContentDigest,
-    reporter,
-    store,
-    cache,
-    createNodeId,
-  },
+  {actions, createContentDigest, createNodeId, reporter, store},
   pluginOptions
 ) => {
   const options = {...DEFAULT_OPTIONS, ...pluginOptions}
 
   try {
-    const googleOAuth2 = new GoogleOAuth2({
-      token: "YOUTUBE_TOKEN",
+    const {syncYoutube} = await import("youtube-sync")
+    const {directory} = store.getState().program
+    const {playlists} = await syncYoutube({
+      playlistId: options.playlistId || undefined,
+      channelId: options.channelId || undefined,
+      storeDir: path.resolve(directory, options.storeDir),
+      debug: options.debug,
+      logger: createLogger({reporter, debug: options.debug}),
     })
-    const auth = await googleOAuth2.getAuth()
-    const youtube = google.youtube({version: "v3", auth})
 
-    const playlists = []
-
-    let nextPageToken
-
-    const timerPlaylistsFetching = reporter.activityTimer(
-      `source-youtube: Fetching playlists`
-    )
-
-    if (options.debug) {
-      timerPlaylistsFetching.start()
-    }
-
-    const channelFilter = {channelId: options.channelId}
-    const playlistFilter = {id: options.playlistId}
-    const mineFilter = {mine: true}
-    const filter = options.playlistId
-      ? playlistFilter
-      : options.channelId
-      ? channelFilter
-      : mineFilter
-
-    do {
-      const {data} = await youtube.playlists.list({
-        part: ["snippet"],
-        maxResults: PAGE_SIZE_PLAYLISTS,
-        pageToken: nextPageToken,
-        ...filter,
-      })
-
-      playlists.push(...data.items)
-
-      if (options.debug) {
-        timerPlaylistsFetching.setStatus(`${playlists.length} playlists found`)
-      }
-
-      nextPageToken = data.nextPageToken
-    } while (nextPageToken)
-
-    if (options.debug) {
-      timerPlaylistsFetching.end()
-    }
-
-    for (const playlist of playlists) {
-      const timerVideosFetching = reporter.activityTimer(
-        `source-youtube: Fetching "${playlist.snippet.title}" playslist videos`
-      )
-      const videos = []
-      let nextPageToken
-
-      if (options.debug) {
-        timerVideosFetching.start()
-      }
-
-      do {
-        const {data: playlistData} = await youtube.playlistItems.list({
-          part: ["snippet,contentDetails"],
-          maxResults: PAGE_SIZE_VIDEOS,
-          playlistId: playlist.id,
-          pageToken: nextPageToken,
-        })
-
-        const videosIds = playlistData.items
-          .map((item) => item.contentDetails.videoId)
-          .join(",")
-
-        const {data} = await youtube.videos.list({
-          part: ["snippet, statistics, localizations, recordingDetails"],
-          maxResults: PAGE_SIZE_VIDEOS,
-          id: videosIds,
-        })
-
-        videos.push(...data.items)
-
-        if (options.debug) {
-          timerVideosFetching.setStatus(`${videos.length} videos`)
-        }
-
-        nextPageToken = playlistData.nextPageToken
-      } while (nextPageToken)
-
-      if (options.debug) {
-        timerVideosFetching.end()
-      }
-
-      await handleCover({
-        node: playlist,
-        createNode,
-        store,
-        cache,
-        createNodeId,
-        reporter,
-      })
-
-      createNode({
-        id: playlist.id,
-        ...playlist.snippet,
-        videos: videos.map((video) => video.id),
-        internal: {
-          type: "YoutubePlaylist",
-          contentDigest: createContentDigest(playlist),
-        },
-      })
-
-      for (let {snippet, statistics, ...fields} of videos) {
-        Object.keys(statistics).map((key) => {
-          statistics[key] = Number(statistics[key])
-        })
-
-        const video = options.updateVideo({
-          ...fields,
-          ...snippet,
-          statistics,
-        })
-
-        await handleCover({
-          node: video,
-          createNode,
-          store,
-          cache,
-          createNodeId,
-          reporter,
-        })
-
-        createNode({
-          ...video,
-          playlist: playlist.id,
-          internal: {
-            type: "YoutubeVideo",
-            contentDigest: createContentDigest(video),
-          },
-        })
-      }
-    }
-
-    return
+    await createNodes({
+      playlists,
+      updateVideo: options.updateVideo,
+      actions,
+      createContentDigest,
+      createNodeId,
+      reporter,
+    })
   } catch (e) {
-    if (pluginOptions.debug) {
+    if (pluginOptions && pluginOptions.debug) {
       reporter.panic(`source-youtube: `, e)
     } else {
       reporter.panic(`source-youtube: ${e.message}`)

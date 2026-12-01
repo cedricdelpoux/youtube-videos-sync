@@ -1,12 +1,35 @@
 {
   "name": "gatsby-source-youtube",
   "version": "2.5.1",
-  "description": "Gatsby plugin to use Youtube as a data source",
-  "repository": "https://github.com/cedricdelpoux/gatsby-source-youtube",
-  "author": {
-    "name": "Cédric Delpoux",
-    "email": "cedric.delpoux@gmail.com"
+  "description": "Gatsby plugin to use YouTube as a data source",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cedricdelpoux/youtube-sync.git",
+    "directory": "packages/gatsby-source-youtube"
   },
+  "homepage": "https://github.com/cedricdelpoux/youtube-sync/tree/main/packages/gatsby-source-youtube#readme",
+  "bugs": {
+    "url": "https://github.com/cedricdelpoux/youtube-sync/issues"
+  },
+  "funding": [
+    {
+      "type": "github",
+      "url": "https://github.com/sponsors/cedricdelpoux"
+    },
+    {
+      "type": "ko-fi",
+      "url": "https://ko-fi.com/cedricdelpoux"
+    },
+    {
+      "type": "thanks.dev",
+      "url": "https://thanks.dev/u/gh/cedricdelpoux"
+    },
+    {
+      "type": "paypal",
+      "url": "https://paypal.me/cedricdelpoux"
+    }
+  ],
+  "author": "Cédric Delpoux <cedric.delpoux@gmail.com>",
   "license": "MIT",
   "keywords": [
     "gatsby",
@@ -18,31 +41,30 @@
     "videos"
   ],
   "main": "index.js",
+  "engines": {
+    "node": ">=22.12"
+  },
   "files": [
     "gatsby-node.js",
     "utils"
   ],
   "dependencies": {
-    "gatsby-source-filesystem": "^4.13.0",
-    "google-oauth2-env-vars": "^1.3.0",
-    "googleapis": "^100.0.0"
+    "gatsby-source-filesystem": "^5.13.1",
+    "youtube-sync": "^1.0.0"
   },
   "devDependencies": {
-    "eslint": "^8.14.0",
-    "eslint-config-prettier": "^8.5.0",
-    "eslint-plugin-react": "^7.29.4",
-    "husky": "^7.0.4",
-    "lint-staged": "^12.4.1",
-    "prettier": "2.6.2",
-    "react": "^18.1.0",
-    "react-dom": "^18.1.0"
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "peerDependencies": {
+    "gatsby": ">=3.0.0"
   },
   "scripts": {
-    "lint": "eslint gatsby-node.js utils example",
-    "prepublishOnly": "yarn lint",
-    "prepare": "husky install"
+    "lint": "eslint .",
+    "test": "vitest run --coverage",
+    "prepublishOnly": "npm run lint && npm test"
   },
   "bin": {
-    "gatsby-source-youtube-token": "./utils/generate-token.js"
+    "gatsby-source-youtube-token": "utils/generate-token.js"
   }
 }

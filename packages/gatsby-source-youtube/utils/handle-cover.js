@@ -1,38 +1,19 @@
-const {createRemoteFileNode} = require("gatsby-source-filesystem")
+const {createFileNode} = require("gatsby-source-filesystem/create-file-node")
 
-exports.handleCover = async ({
-  node,
-  createNode,
-  store,
-  cache,
-  createNodeId,
-  reporter,
-}) => {
-  try {
-    const max = node.thumbnails && node.thumbnails.maxres
-    const standard = node.thumbnails && node.thumbnails.standard
-    const high = node.thumbnails && node.thumbnails.high
-    const medium = node.thumbnails && node.thumbnails.medium
-    const low = node.thumbnails && node.thumbnails.low
-    const thumb = max || standard || high || medium || low
-
-    if (thumb) {
-      const fileNode = await createRemoteFileNode({
-        url: thumb.url,
-        parentNodeId: node.id,
-        createNode,
-        createNodeId,
-        cache,
-        store,
-        name: "youtube-cover-" + node.id,
-        reporter,
-      })
-
-      node.cover = fileNode.id
-    }
-  } catch (e) {
-    reporter.warn(`source-youtube: ${e}`)
+exports.handleCover = async ({cover, createNode, createNodeId, reporter}) => {
+  if (!cover) {
+    return null
   }
 
-  return
+  try {
+    const fileNode = await createFileNode(cover, createNodeId, {})
+
+    await createNode(fileNode, {name: "gatsby-source-filesystem"})
+
+    return fileNode.id
+  } catch (e) {
+    reporter.warn(`source-youtube: ${e}`)
+
+    return null
+  }
 }
