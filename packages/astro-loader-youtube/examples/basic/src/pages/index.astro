@@ -1,0 +1,30 @@
+---
+import {Image} from "astro:assets"
+import {getCollection} from "astro:content"
+
+const videos = (await getCollection("videos")).sort(
+  (a, b) => b.data.statistics.viewCount - a.data.statistics.viewCount
+)
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>YouTube</title>
+  </head>
+  <body>
+    <h1>YouTube</h1>
+    <ul>
+      {
+        videos.map(({data}) => (
+          <li>
+            <a href={`https://www.youtube.com/watch?v=${data.id}`}>
+              {data.cover && <Image src={data.cover} alt={data.title} width={200} />}
+              {data.title} ({data.statistics.viewCount} views)
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </body>
+</html>
