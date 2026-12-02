@@ -1,6 +1,6 @@
 {
   "name": "next-youtube",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Next.js integration to use YouTube as a data source",
   "repository": {
     "type": "git",
@@ -72,7 +72,7 @@
     "next": ">=14.0.0"
   },
   "dependencies": {
-    "youtube-videos-sync": "^1.0.0"
+    "youtube-videos-sync": "^1.0.1"
   },
   "scripts": {
     "build": "tsc",
