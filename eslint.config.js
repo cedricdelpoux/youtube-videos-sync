@@ -27,6 +27,7 @@ export default [
       "packages/youtube-videos-sync/**/*.js",
       "packages/astro-loader-youtube/**/*.js",
       "packages/next-youtube/**/*.js",
+      "packages/remark-youtube-embed/**/*.js",
     ],
     languageOptions: {
       sourceType: "module",

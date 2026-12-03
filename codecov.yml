@@ -26,6 +26,9 @@ flag_management:
     - name: next-youtube
       paths:
         - packages/next-youtube/
+    - name: remark-youtube-embed
+      paths:
+        - packages/remark-youtube-embed/
     - name: youtube-videos-sync
       paths:
         - packages/youtube-videos-sync/

@@ -68,6 +68,14 @@ jobs:
         if: matrix.node-version == 24
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
+          files: packages/remark-youtube-embed/coverage/lcov.info
+          flags: remark-youtube-embed
+          fail_ci_if_error: false
+
+      - uses: codecov/codecov-action@v7
+        if: matrix.node-version == 24
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
           files: packages/youtube-videos-sync/coverage/lcov.info
           flags: youtube-videos-sync
           fail_ci_if_error: false
