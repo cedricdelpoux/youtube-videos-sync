@@ -52,7 +52,7 @@
     "index.js"
   ],
   "dependencies": {
-    "unist-util-visit": "^2.0.3"
+    "remark-youtube-embed": "^0.0.0"
   },
   "devDependencies": {
     "react": "^18.3.1",

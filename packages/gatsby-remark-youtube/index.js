@@ -1,82 +1,53 @@
-const visit = require("unist-util-visit")
+const OLD_STYLE = "width: 100%;aspect-ratio: 16/9;"
+const OLD_ALLOW =
+  "accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture;web-share"
 
-const isYoutubeEmbedLink = (node) => {
-  if (!node.url) {
-    return false
-  }
-
-  try {
-    const {host} = new URL(node.url)
-    const isYoutubeUrl = host.includes("youtube")
-    const isLink = node.type === "link"
-    const isEmbedLink =
-      node.children.length === 1 &&
-      node.children[0].value.toLowerCase().includes("embed")
-
-    return isLink && isEmbedLink && isYoutubeUrl
-  } catch {
-    return false
-  }
-}
-
-const getEmbedCode = (url) => {
+// The markup this plugin always had, kept so that existing sites do not change
+const getEmbedCode = ({id, url, start}) => {
   const urlObject = new URL(url)
   const videoId = urlObject.searchParams.get("v")
-  const {host} = urlObject
+  const {host, pathname} = urlObject
 
-  const src = host && videoId ? `https://${host}/embed/${videoId}` : url
-  const style = "width: 100%;aspect-ratio: 16/9;"
-  const allow =
-    "accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture;web-share"
+  let src = url
 
-  return `<iframe src="${src}" frameborder="0" allow="${allow}" allowfullscreen style="${style}"></iframe>`
+  if (host && videoId) {
+    src = `https://${host}/embed/${videoId}`
+  } else if (!pathname.startsWith("/embed/")) {
+    // youtu.be and shorts links are not embeddable as they are
+    src = `https://www.youtube.com/embed/${id}${start ? `?start=${start}` : ""}`
+  }
+
+  return `<iframe src="${src}" frameborder="0" allow="${OLD_ALLOW}" allowfullscreen style="${OLD_STYLE}"></iframe>`
 }
 
 module.exports = async ({markdownAST, cache, reporter}, pluginOptions) => {
   try {
-    const youtubeElements = []
+    const {transformYoutubeLinks} = await import("remark-youtube-embed")
 
-    visit(markdownAST, "paragraph", (paragraphNode) => {
-      if (paragraphNode.children.length !== 1) {
-        return
-      }
+    await transformYoutubeLinks(markdownAST, {
+      ...pluginOptions,
+      output: "html",
+      keepParagraph: true,
+      render: async (video) => {
+        const {url} = video
+        let html = await cache.get(url)
 
-      const [node] = paragraphNode.children
+        if (!html) {
+          html = getEmbedCode(video)
 
-      if (!isYoutubeEmbedLink(node)) {
-        return
-      }
-
-      youtubeElements.push(node)
-    })
-
-    await Promise.all(
-      youtubeElements.map(async (node) => {
-        try {
-          let html = await cache.get(node.url)
-
-          if (!html) {
-            html = getEmbedCode(node.url)
-
-            await cache.set(node.url, html)
-          }
-
-          node.type = `html`
-          node.value = html
-          delete node.children
-
-          if (pluginOptions.debug) {
-            reporter.success(`remark-youtube: EMBED OK ${node.url}`)
-          }
-        } catch {
-          if (pluginOptions.debug) {
-            reporter.warn(`remark-youtube: EMBED NOK ${node.url}`)
-          }
+          await cache.set(url, html)
         }
-      })
-    )
+
+        return html
+      },
+      logger: {
+        info: (message) => reporter.success(message),
+        warn: (message) => reporter.warn(message),
+        error: (message) => reporter.warn(message),
+      },
+    })
   } catch (e) {
-    reporter.warn(`remark-youtube: ${e.message}`)
+    reporter.warn(`remark-youtube-embed: ${e.message}`)
   }
 
   return markdownAST

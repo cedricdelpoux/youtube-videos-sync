@@ -135,7 +135,7 @@ describe("debug", () => {
     await run(api, {debug: true})
 
     expect(api.reporter.success).toHaveBeenCalledWith(
-      "remark-youtube: EMBED OK https://www.youtube.com/watch?v=GV3MeVtOBGw"
+      "remark-youtube-embed: EMBED OK https://www.youtube.com/watch?v=GV3MeVtOBGw"
     )
   })
 
@@ -155,7 +155,7 @@ describe("debug", () => {
     await run(api, {debug: true})
 
     expect(api.reporter.warn).toHaveBeenCalledWith(
-      "remark-youtube: EMBED NOK https://www.youtube.com/watch?v=GV3MeVtOBGw"
+      "remark-youtube-embed: EMBED NOK https://www.youtube.com/watch?v=GV3MeVtOBGw"
     )
     expect(ast.children[0].children[0].type).toBe("link")
   })
@@ -168,7 +168,7 @@ describe("debug", () => {
     await run(api)
 
     expect(api.reporter.warn).toHaveBeenCalledWith(
-      expect.stringContaining("remark-youtube:")
+      expect.stringContaining("remark-youtube-embed:")
     )
   })
 })
