@@ -9,3 +9,4 @@ types
 package-lock.json
 .youtube
 coverage
+.claude
