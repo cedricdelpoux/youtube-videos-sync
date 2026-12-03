@@ -1,6 +1,6 @@
 {
   "name": "gatsby-remark-youtube",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Gatsby remark plugin to embed YouTube videos with links",
   "repository": {
     "type": "git",
@@ -52,7 +52,7 @@
     "index.js"
   ],
   "dependencies": {
-    "remark-youtube-embed": "^0.0.0"
+    "remark-youtube-embed": "^1.0.0"
   },
   "devDependencies": {
     "react": "^18.3.1",
