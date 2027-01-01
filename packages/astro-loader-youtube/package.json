@@ -67,7 +67,7 @@
     "youtube-videos-sync": "^1.0.1"
   },
   "devDependencies": {
-    "astro": "^7.4.13"
+    "astro": "^7.5.4"
   },
   "scripts": {
     "build": "tsc",
